@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WhatsAppButton } from "@/components/CourseCard";
+import { CtaLink, WhatsAppButton } from "@/components/CourseCard";
 import {
   generalWhatsappMessage,
   site,
@@ -14,35 +14,30 @@ export const metadata: Metadata = {
 
 export default function YoutubePage() {
   return (
-    <div className="ink-noise pt-28">
-      <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+    <div className="bg-ink pt-28">
+      <div className="mx-auto max-w-[1640px] px-[clamp(20px,5vw,88px)] pb-24">
         <header className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h1 className="font-display text-5xl tracking-wide text-paper sm:text-6xl">
-              YouTube
+            <p className="kicker">Gratis</p>
+            <h1 className="sec-title mt-4">
+              You<em>Tube</em>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-paper-muted">
-              Mira el canal y conoce el estilo de enseñanza antes de elegir un
-              bundle.
+            <p className="mt-6 text-lg leading-relaxed text-grey-3">
+              {site.youtube.sectionBody}
             </p>
           </div>
-          <a
-            href={site.youtube.channelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-paper/25 px-5 py-3 text-sm tracking-wide text-paper transition hover:border-ember hover:text-ember"
-          >
+          <CtaLink href={site.youtube.channelUrl} external>
             {site.youtube.channelLabel}
-          </a>
+          </CtaLink>
         </header>
 
         <div className="grid gap-10">
           {site.youtube.videos.map((video, index) => (
             <article
               key={`${video.id}-${index}`}
-              className="grid gap-6 border-t border-paper/10 pt-10 lg:grid-cols-[1.4fr_1fr]"
+              className="grid gap-6 border-t border-line pt-10 lg:grid-cols-[1.4fr_1fr]"
             >
-              <div className="aspect-video overflow-hidden bg-ink-edge">
+              <div className="aspect-video overflow-hidden border border-line bg-black-3">
                 <iframe
                   className="h-full w-full"
                   src={`https://www.youtube.com/embed/${video.id}`}
@@ -53,18 +48,19 @@ export default function YoutubePage() {
                 />
               </div>
               <div className="flex flex-col justify-center">
-                <h2 className="font-display text-3xl tracking-wide text-paper">
+                <h2 className="font-display text-3xl italic text-paper">
                   {video.title}
                 </h2>
-                <p className="mt-4 text-paper-muted">{video.description}</p>
+                <p className="mt-4 text-grey-3">{video.description}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <section className="mt-16 flex flex-col items-start gap-6 border-t border-paper/10 pt-12 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-md text-paper-muted">
-            ¿Te gusta el contenido? Escríbele a Julio para armar tu course bundle.
+        <section className="mt-16 flex flex-col items-start gap-6 border-t border-line pt-12 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-grey-3">
+            ¿Te gusta el contenido? Escríbele a Julio para armar tu course
+            bundle.
           </p>
           <WhatsAppButton href={whatsappHref(generalWhatsappMessage())}>
             {site.whatsapp.label}

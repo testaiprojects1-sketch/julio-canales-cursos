@@ -9,6 +9,7 @@ export type CourseBundle = {
   shortDescription: string;
   description: string;
   priceClp: number;
+  durationLabel: string;
   featured: boolean;
   highlights: string[];
   curriculum: string[];
@@ -17,10 +18,21 @@ export type CourseBundle = {
 
 export const site = {
   brand: "Julio Canales",
-  tagline: "Cursos online de tatuaje",
+  tagline: "Escuela online de tatuaje",
+  heroEyebrow: "Únete a la",
+  heroTitle: "Escuela online de tatuaje de Julio Canales",
+  heroSub:
+    "Bundles con método propio, práctica estructurada y compra directa por WhatsApp — sin pasarelas caras.",
   description:
-    "Bundles de cursos online para perfeccionar tu técnica de tatuaje, con el método y la experiencia de Julio Canales.",
+    "Cursos online de tatuaje con Julio Canales. Realismo, Black & Grey y fundamentos. Compra por WhatsApp y paga a billetera o transferencia en Chile.",
   locale: "es-CL",
+  trustLine: "Formación desde 2015 · Primera OTEC de tatuaje en Chile · 27 años de oficio",
+  stats: [
+    { value: "27", label: "años de oficio" },
+    { value: "2015", label: "docencia formal" },
+    { value: "3", label: "continentes" },
+    { value: "B&G", label: "realismo · cover-up" },
+  ],
   whatsapp: {
     /** Chile format without + or spaces. Replace with Julio's real number. */
     number: "56912345678",
@@ -34,12 +46,15 @@ export const site = {
   socials: {
     instagram: "https://www.instagram.com/juliocanalestattoo/",
     youtube: "https://www.youtube.com/@juliocanalestattoo",
-    studio: "https://juliocanalestattoos.com",
+    studio: "https://juliocanalestattoo.com",
     academy: "https://juliocanalestattooacademy.com/",
   },
   youtube: {
     channelUrl: "https://www.youtube.com/@juliocanalestattoo",
-    channelLabel: "Canal de YouTube",
+    channelLabel: "Ver el canal",
+    sectionTitle: "YouTube para artistas",
+    sectionBody:
+      "Contenido abierto para conocer el estilo, el método y la forma de enseñar de Julio — sin gatekeeping.",
     videos: [
       {
         id: "dQw4w9WgXcQ",
@@ -58,6 +73,42 @@ export const site = {
       },
     ],
   },
+  learnPillars: [
+    {
+      title: "Fundamentos del tatuaje",
+      body: "Postura, presión, higiene y línea limpia. La base que hace la diferencia entre improvisar y trabajar como profesional.",
+    },
+    {
+      title: "Técnica avanzada",
+      body: "Black & Grey, contraste, sombreado y lectura de la pieza. Cómo llevar el resultado de bueno a consistente.",
+    },
+    {
+      title: "Oficio y estudio",
+      body: "Estándares de cabina, comunicación con el cliente y mentalidad de progreso — para crecer en el estudio, no solo en el papel.",
+    },
+  ],
+  homeFaq: [
+    {
+      question: "¿Enseñas a tatuar en la cocina sin normas?",
+      answer:
+        "No. El foco es técnica seria, higiene y criterios de estudio. Julio forma artistas responsables, no atajos peligrosos.",
+    },
+    {
+      question: "¿Cómo compro y pago?",
+      answer:
+        "Eliges el bundle, escribes por WhatsApp y Julio te envía los datos de su billetera o transferencia. Luego te entrega el acceso.",
+    },
+    {
+      question: "¿Para quién son estos cursos?",
+      answer:
+        "Para principiantes que quieren bases sólidas y para tatuadores que buscan pulir Black & Grey / realismo con un método claro.",
+    },
+    {
+      question: "¿Hay membresía o login?",
+      answer:
+        "En esta versión la compra es directa con Julio. Él te indica cómo recibirás el material después del pago.",
+    },
+  ],
   purchaseSteps: [
     {
       title: "Elige tu curso",
@@ -87,6 +138,7 @@ export const courses: CourseBundle[] = [
     description:
       "Ideal si estás empezando o quieres corregir malos hábitos. Aprendes a estructurar la práctica, estabilizar la mano y construir líneas limpias con intención.",
     priceClp: 150000,
+    durationLabel: "Ruta base",
     featured: true,
     highlights: [
       "Práctica metódica y repetitiva",
@@ -121,6 +173,7 @@ export const courses: CourseBundle[] = [
     description:
       "Para tatuadores con base que quieren refinar sombreado, contrastes y flujo de sesión. Incluye módulos enfocados en calidad de resultado y consistencia.",
     priceClp: 220000,
+    durationLabel: "Nivel pro",
     featured: true,
     highlights: [
       "Sombreado y contraste",
@@ -155,7 +208,8 @@ export const courses: CourseBundle[] = [
     description:
       "Pensado como ruta completa. Combina práctica técnica con criterios de estudio: presentación, estándares y mentalidad profesional.",
     priceClp: 320000,
-    featured: false,
+    durationLabel: "Pack completo",
+    featured: true,
     highlights: [
       "Fundamentos + avanzada",
       "Estándares de estudio",

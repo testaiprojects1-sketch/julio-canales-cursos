@@ -1,38 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CourseCard, WhatsAppButton } from "@/components/CourseCard";
+import { CourseCard, CtaLink, WhatsAppButton } from "@/components/CourseCard";
 import {
-  featuredCourses,
+  courses,
   generalWhatsappMessage,
   site,
   whatsappHref,
 } from "@/content/site";
 
 export default function HomePage() {
-  const featured = featuredCourses();
-
   return (
     <>
-      <section className="relative min-h-[100svh] overflow-hidden ink-noise ink-grain">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,10,9,0.2)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,10,9,0.2)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40" />
-        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 sm:px-8 sm:pb-20">
-          <p className="animate-fade mb-4 text-xs tracking-[0.28em] uppercase text-paper-muted">
-            Cursos online · Chile
-          </p>
-          <h1 className="animate-rise font-display text-[clamp(3.5rem,14vw,8.5rem)] leading-[0.9] tracking-[0.02em] text-paper">
-            {site.brand}
+      {/* Tattooing101-style school hero + Julio brand type */}
+      <section className="relative min-h-[100svh] border-b border-line-2 bg-ink">
+        <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_20%,rgba(199,184,163,0.08),transparent_55%)]" />
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,0.012) 22px 23px)",
+          }}
+          aria-hidden
+        />
+        <div className="relative mx-auto flex min-h-[100svh] max-w-[1640px] flex-col justify-center px-[clamp(20px,5vw,88px)] pb-16 pt-28">
+          <p className="animate-fade kicker">{site.heroEyebrow}</p>
+          <h1 className="animate-rise mt-5 max-w-5xl font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.88] tracking-[-0.015em] text-paper">
+            {site.heroTitle}
           </h1>
-          <p className="animate-rise-delay mt-6 max-w-xl text-lg leading-relaxed text-paper-muted sm:text-xl">
-            Bundles de cursos para perfeccionar tu técnica de tatuaje. Compra
-            directa por WhatsApp, pago a billetera o transferencia.
+          <p className="animate-rise-delay mt-8 max-w-xl text-base leading-relaxed text-grey-3 sm:text-lg">
+            {site.heroSub}
           </p>
           <div className="animate-rise-delay mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/cursos"
-              className="inline-flex items-center justify-center bg-paper px-6 py-3 text-sm font-medium tracking-wide text-ink transition hover:bg-ember hover:text-paper"
-            >
+            <CtaLink href="/cursos" variant="fill">
               Ver cursos
-            </Link>
+            </CtaLink>
             <WhatsAppButton
               href={whatsappHref(generalWhatsappMessage())}
               variant="ghost"
@@ -40,84 +41,66 @@ export default function HomePage() {
               {site.whatsapp.label}
             </WhatsAppButton>
           </div>
+          <p className="mt-14 max-w-2xl text-[11px] font-semibold uppercase tracking-[0.28em] text-grey-2">
+            {site.trustLine}
+          </p>
         </div>
       </section>
 
-      <section className="border-t border-paper/10 bg-ink px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
-              El oficio, sin atajos
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-paper-muted sm:text-lg">
-              Julio Canales comparte su método de práctica estructurada para
-              lograr trazos más precisos y naturales. Estos bundles están pensados
-              para quienes quieren estudiar en serio, desde donde estén.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-paper/10 bg-ink-soft px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
-              Bundles destacados
-            </h2>
-            <Link
-              href="/cursos"
-              className="text-sm tracking-wide text-paper-muted underline-offset-4 hover:text-paper hover:underline"
+      {/* Trust / stats strip */}
+      <section className="border-b border-line bg-black-2">
+        <div className="mx-auto grid max-w-[1640px] grid-cols-2 md:grid-cols-4">
+          {site.stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="border-line px-[clamp(20px,4vw,48px)] py-10 md:border-r md:last:border-r-0 [&:nth-child(odd)]:border-r"
             >
-              Ver todos
-            </Link>
-          </div>
-          <div className="grid gap-12 md:grid-cols-2">
-            {featured.map((course) => (
-              <CourseCard key={course.slug} course={course} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-paper/10 bg-ink px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
-                En YouTube
-              </h2>
-              <p className="mt-4 max-w-lg text-paper-muted">
-                Contenido abierto para conocer el estilo y la forma de enseñar de
-                Julio.
+              <p className="font-display text-4xl font-extrabold tracking-tight text-paper sm:text-5xl">
+                {stat.value}
+              </p>
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-grey-2">
+                {stat.label}
               </p>
             </div>
-            <Link
-              href="/youtube"
-              className="text-sm tracking-wide text-ember hover:underline"
-            >
-              Ver más videos
-            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* YouTube block — T101 pattern */}
+      <section className="border-b border-line bg-ink px-[clamp(20px,5vw,88px)] py-[clamp(80px,12vh,140px)]">
+        <div className="mx-auto max-w-[1640px]">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="kicker">Canal gratuito</p>
+              <h2 className="sec-title mt-4">
+                YouTube para <em>artistas</em>
+              </h2>
+              <p className="mt-5 text-grey-3">{site.youtube.sectionBody}</p>
+            </div>
+            <CtaLink href="/youtube" variant="ghost">
+              {site.youtube.channelLabel}
+            </CtaLink>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {site.youtube.videos.slice(0, 3).map((video) => (
+          <div className="grid gap-px bg-line md:grid-cols-3">
+            {site.youtube.videos.map((video, index) => (
               <a
-                key={`${video.id}-${video.title}`}
+                key={`${video.id}-${index}`}
                 href={`https://www.youtube.com/watch?v=${video.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block overflow-hidden border border-paper/10 transition hover:border-ember/50"
+                className="group block bg-black-3 transition hover:bg-black-2"
               >
-                <div className="relative aspect-video bg-ink-edge">
+                <div className="relative aspect-video overflow-hidden">
                   <Image
                     src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
                     alt={video.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                    className="object-cover grayscale contrast-[1.05] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                   />
                 </div>
-                <div className="p-4">
-                  <p className="font-display text-xl tracking-wide text-paper">
+                <div className="p-5">
+                  <p className="font-display text-xl italic text-paper">
                     {video.title}
                   </p>
                 </div>
@@ -127,15 +110,108 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-paper/10 bg-ink-soft px-5 py-20 sm:px-8 sm:py-24">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      {/* Popular courses */}
+      <section className="border-b border-line bg-black-2 px-[clamp(20px,5vw,88px)] py-[clamp(80px,12vh,140px)]">
+        <div className="mx-auto max-w-[1640px]">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="kicker">Catálogo</p>
+              <h2 className="sec-title mt-4">
+                Cursos <em>populares</em>
+              </h2>
+              <p className="mt-5 max-w-xl text-grey-3">
+                Aprende a tu ritmo con el método de Julio. Elige un bundle y
+                coordina la compra por WhatsApp.
+              </p>
+            </div>
+            <CtaLink href="/cursos">Ver todos</CtaLink>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {courses.map((course) => (
+              <CourseCard key={course.slug} course={course} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission / craft — T101 “take craft to next level” */}
+      <section className="border-b border-line bg-ink px-[clamp(20px,5vw,88px)] py-[clamp(80px,12vh,140px)]">
+        <div className="mx-auto max-w-[900px] text-center">
+          <p className="kicker">El oficio</p>
+          <h2 className="sec-title mt-5">
+            Lleva tu <em>técnica</em> al siguiente nivel
+          </h2>
+          <p className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-grey-3">
+            “El negro y el gris no son una limitación — son todo el rango.”
+            Formación seria para artistas que quieren líneas más limpias,
+            mejores valores y criterio de estudio.
+          </p>
+          <div className="mt-10 flex justify-center">
+            <CtaLink href="/como-comprar" variant="fill">
+              Cómo comprar
+            </CtaLink>
+          </div>
+        </div>
+      </section>
+
+      {/* What you'll learn */}
+      <section className="border-b border-line bg-black-2 px-[clamp(20px,5vw,88px)] py-[clamp(80px,12vh,140px)]">
+        <div className="mx-auto max-w-[1640px]">
+          <p className="kicker">Temario</p>
+          <h2 className="sec-title mt-4">
+            Qué vas a <em>aprender</em>
+          </h2>
+          <div className="mt-14 grid gap-px bg-line md:grid-cols-3">
+            {site.learnPillars.map((pillar, index) => (
+              <div key={pillar.title} className="bg-ink p-8 sm:p-10">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-paper">
+                  {pillar.title}
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-grey-3">
+                  {pillar.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-b border-line bg-ink px-[clamp(20px,5vw,88px)] py-[clamp(80px,12vh,140px)]">
+        <div className="mx-auto max-w-[1640px]">
+          <p className="kicker">FAQ</p>
+          <h2 className="sec-title mt-4">
+            Preguntas <em>frecuentes</em>
+          </h2>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {site.homeFaq.map((item) => (
+              <div key={item.question} className="border-t border-line pt-6">
+                <h3 className="text-base font-medium text-paper">
+                  {item.question}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-grey-3">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Community / WhatsApp CTA */}
+      <section className="bg-black-2 px-[clamp(20px,5vw,88px)] py-[clamp(72px,10vh,120px)]">
+        <div className="mx-auto flex max-w-[1640px] flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
-              ¿Listo para empezar?
+            <p className="kicker">Empieza hoy</p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-paper sm:text-5xl">
+              Únete — escríbele a Julio
             </h2>
-            <p className="mt-4 max-w-md text-paper-muted">
-              Escríbele a Julio. Él confirma el curso y te envía los datos de
-              pago a su billetera.
+            <p className="mt-4 max-w-md text-grey-3">
+              Sin pasarela internacional. Confirmas el curso por WhatsApp y
+              pagas a su billetera o transferencia.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -143,10 +219,13 @@ export default function HomePage() {
               {site.whatsapp.label}
             </WhatsAppButton>
             <Link
-              href="/como-comprar"
-              className="inline-flex items-center justify-center border border-paper/25 px-6 py-3 text-sm tracking-wide text-paper transition hover:border-ember hover:text-ember"
+              href={site.socials.studio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta"
             >
-              Cómo comprar
+              Ver estudio
+              <span aria-hidden>→</span>
             </Link>
           </div>
         </div>

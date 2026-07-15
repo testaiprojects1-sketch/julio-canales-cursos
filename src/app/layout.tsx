@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Instrument_Sans } from "next/font/google";
+import { Archivo, Bodoni_Moda } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = Bebas_Neue({
-  weight: "400",
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-bodoni",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
 });
 
-const body = Instrument_Sans({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-archivo",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -36,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable} h-full`}>
+    <html lang="es" className={`${bodoni.variable} ${archivo.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">
         <Header />
         <main className="flex-1">{children}</main>
