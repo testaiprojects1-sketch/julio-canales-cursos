@@ -1,65 +1,156 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CourseCard, WhatsAppButton } from "@/components/CourseCard";
+import {
+  featuredCourses,
+  generalWhatsappMessage,
+  site,
+  whatsappHref,
+} from "@/content/site";
 
-export default function Home() {
+export default function HomePage() {
+  const featured = featuredCourses();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="relative min-h-[100svh] overflow-hidden ink-noise ink-grain">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,10,9,0.2)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,10,9,0.2)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40" />
+        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 sm:px-8 sm:pb-20">
+          <p className="animate-fade mb-4 text-xs tracking-[0.28em] uppercase text-paper-muted">
+            Cursos online · Chile
           </p>
+          <h1 className="animate-rise font-display text-[clamp(3.5rem,14vw,8.5rem)] leading-[0.9] tracking-[0.02em] text-paper">
+            {site.brand}
+          </h1>
+          <p className="animate-rise-delay mt-6 max-w-xl text-lg leading-relaxed text-paper-muted sm:text-xl">
+            Bundles de cursos para perfeccionar tu técnica de tatuaje. Compra
+            directa por WhatsApp, pago a billetera o transferencia.
+          </p>
+          <div className="animate-rise-delay mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/cursos"
+              className="inline-flex items-center justify-center bg-paper px-6 py-3 text-sm font-medium tracking-wide text-ink transition hover:bg-ember hover:text-paper"
+            >
+              Ver cursos
+            </Link>
+            <WhatsAppButton
+              href={whatsappHref(generalWhatsappMessage())}
+              variant="ghost"
+            >
+              {site.whatsapp.label}
+            </WhatsAppButton>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="border-t border-paper/10 bg-ink px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
+              El oficio, sin atajos
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-paper-muted sm:text-lg">
+              Julio Canales comparte su método de práctica estructurada para
+              lograr trazos más precisos y naturales. Estos bundles están pensados
+              para quienes quieren estudiar en serio, desde donde estén.
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="border-t border-paper/10 bg-ink-soft px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
+              Bundles destacados
+            </h2>
+            <Link
+              href="/cursos"
+              className="text-sm tracking-wide text-paper-muted underline-offset-4 hover:text-paper hover:underline"
+            >
+              Ver todos
+            </Link>
+          </div>
+          <div className="grid gap-12 md:grid-cols-2">
+            {featured.map((course) => (
+              <CourseCard key={course.slug} course={course} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-paper/10 bg-ink px-5 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
+                En YouTube
+              </h2>
+              <p className="mt-4 max-w-lg text-paper-muted">
+                Contenido abierto para conocer el estilo y la forma de enseñar de
+                Julio.
+              </p>
+            </div>
+            <Link
+              href="/youtube"
+              className="text-sm tracking-wide text-ember hover:underline"
+            >
+              Ver más videos
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {site.youtube.videos.slice(0, 3).map((video) => (
+              <a
+                key={`${video.id}-${video.title}`}
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden border border-paper/10 transition hover:border-ember/50"
+              >
+                <div className="relative aspect-video bg-ink-edge">
+                  <Image
+                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    alt={video.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="font-display text-xl tracking-wide text-paper">
+                    {video.title}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-paper/10 bg-ink-soft px-5 py-20 sm:px-8 sm:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-4xl tracking-wide text-paper sm:text-5xl">
+              ¿Listo para empezar?
+            </h2>
+            <p className="mt-4 max-w-md text-paper-muted">
+              Escríbele a Julio. Él confirma el curso y te envía los datos de
+              pago a su billetera.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <WhatsAppButton href={whatsappHref(generalWhatsappMessage())}>
+              {site.whatsapp.label}
+            </WhatsAppButton>
+            <Link
+              href="/como-comprar"
+              className="inline-flex items-center justify-center border border-paper/25 px-6 py-3 text-sm tracking-wide text-paper transition hover:border-ember hover:text-ember"
+            >
+              Cómo comprar
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
