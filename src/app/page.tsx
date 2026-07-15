@@ -11,7 +11,7 @@ import {
 export default function HomePage() {
   return (
     <>
-      {/* Tattooing101-style school hero + Julio brand type */}
+      {/* Tattooing101-inspired hero: bold claim + trust + dual CTAs */}
       <section className="relative min-h-[100svh] border-b border-line-2 bg-ink">
         <div className="absolute inset-0 bg-[radial-gradient(90%_70%_at_80%_20%,rgba(199,184,163,0.08),transparent_55%)]" />
         <div
@@ -23,25 +23,28 @@ export default function HomePage() {
           aria-hidden
         />
         <div className="relative mx-auto flex min-h-[100svh] max-w-[1640px] flex-col justify-center px-[clamp(20px,5vw,88px)] pb-16 pt-28">
-          <p className="animate-fade kicker">{site.heroEyebrow}</p>
-          <h1 className="animate-rise mt-5 max-w-5xl font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.88] tracking-[-0.015em] text-paper">
-            {site.heroTitle}
-          </h1>
-          <p className="animate-rise-delay mt-8 max-w-xl text-base leading-relaxed text-grey-3 sm:text-lg">
-            {site.heroSub}
+          <p className="animate-fade mb-5 text-[11px] font-semibold uppercase tracking-[0.42em] text-accent">
+            Únete a la escuela
           </p>
+          <h1 className="animate-rise max-w-5xl font-display text-[clamp(3.5rem,12vw,9rem)] font-extrabold leading-[0.85] tracking-[-0.02em] text-paper">
+            ESCUELA ONLINE<br />DE TATUAJE<br />
+            <span className="italic font-display text-accent text-[clamp(2.5rem,8vw,6rem)]">
+              de Julio Canales
+            </span>
+          </h1>
           <div className="animate-rise-delay mt-10 flex flex-wrap gap-4">
             <CtaLink href="/cursos" variant="fill">
               Ver cursos
             </CtaLink>
-            <WhatsAppButton
-              href={whatsappHref(generalWhatsappMessage())}
-              variant="ghost"
-            >
-              {site.whatsapp.label}
-            </WhatsAppButton>
+            <CtaLink href="/cursos" variant="ghost">
+              Catálogo completo
+            </CtaLink>
           </div>
-          <p className="mt-14 max-w-2xl text-[11px] font-semibold uppercase tracking-[0.28em] text-grey-2">
+          <p className="animate-rise-delay mt-6 max-w-2xl text-base leading-relaxed text-grey-3 sm:text-lg">
+            Bundles con método propio · Realismo · Black &amp; Grey · Compra
+            directa por WhatsApp, pago a billetera o transferencia
+          </p>
+          <p className="mt-16 max-w-2xl border-t border-line pt-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-grey-2">
             {site.trustLine}
           </p>
         </div>
